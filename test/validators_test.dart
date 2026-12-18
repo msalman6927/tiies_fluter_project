@@ -2,15 +2,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:myapp/core/validators.dart';
 
 void main() {
-  group('emailOrPhone', () {
-    test('accepts valid email and phone', () {
-      expect(Validators.emailOrPhone('jane@mail.com'), isNull);
-      expect(Validators.emailOrPhone('+923001234567'), isNull);
+  group('email', () {
+    test('accepts a valid email', () {
+      expect(Validators.email('user@example.com'), isNull);
     });
     test('rejects bad input', () {
-      expect(Validators.emailOrPhone(''), isNotNull);
-      expect(Validators.emailOrPhone('jane@mail'), isNotNull);
-      expect(Validators.emailOrPhone('12345'), isNotNull);
+      expect(Validators.email(''), isNotNull);
+      expect(Validators.email('jane@mail'), isNotNull);
     });
   });
 
@@ -26,11 +24,10 @@ void main() {
   });
 
   group('passwords', () {
-    test('newPassword rules', () {
-      expect(Validators.newPassword('Abcdef1!'), isNull);
-      expect(Validators.newPassword('abcdef1!'), isNotNull);
-      expect(Validators.newPassword('Abcdefg!'), isNotNull);
-      expect(Validators.newPassword('Abc1!'), isNotNull);
+    test('newPassword needs 8 characters', () {
+      expect(Validators.newPassword('abcdefgh'), isNull);
+      expect(Validators.newPassword('abc123'), isNotNull);
+      expect(Validators.newPassword(''), isNotNull);
     });
     test('confirm must match', () {
       expect(Validators.confirmPassword('Abcdef1!', 'Abcdef1!'), isNull);

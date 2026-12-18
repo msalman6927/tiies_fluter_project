@@ -23,8 +23,11 @@ class AppLogo extends StatelessWidget {
             gradient: AppColors.brandGradient,
             borderRadius: BorderRadius.circular(size * 0.28),
           ),
-          child: Icon(Icons.camera_alt_outlined,
-              color: Colors.white, size: size * 0.55),
+          child: Icon(
+            Icons.camera_alt_outlined,
+            color: Colors.white,
+            size: size * 0.55,
+          ),
         ),
         const SizedBox(height: 14),
         Text(
@@ -58,6 +61,7 @@ class AuthTextField extends StatefulWidget {
     this.onFieldSubmitted,
     this.focusNode,
     this.showValidIcon = true,
+    this.enabled = true,
   });
 
   final TextEditingController controller;
@@ -71,6 +75,7 @@ class AuthTextField extends StatefulWidget {
   final ValueChanged<String>? onFieldSubmitted;
   final FocusNode? focusNode;
   final bool showValidIcon;
+  final bool enabled;
 
   @override
   State<AuthTextField> createState() => _AuthTextFieldState();
@@ -96,30 +101,40 @@ class _AuthTextFieldState extends State<AuthTextField> {
   @override
   Widget build(BuildContext context) {
     final text = widget.controller.text;
-    final isValid = widget.showValidIcon &&
+    final isValid =
+        widget.showValidIcon &&
         text.isNotEmpty &&
         (widget.validator?.call(text) == null);
 
     Widget? suffix;
     if (widget.isPassword && text.isNotEmpty) {
-      suffix = TextButton(
-        onPressed: () => setState(() => _obscure = !_obscure),
-        child: Text(
-          _obscure ? 'Show' : 'Hide',
-          style: TextStyle(
-            fontWeight: FontWeight.w600,
-            color: Theme.of(context).colorScheme.onSurface,
+      // Keeps keyboard "Next" moving to the following field, not this button.
+      suffix = ExcludeFocus(
+        child: TextButton(
+          onPressed: widget.enabled
+              ? () => setState(() => _obscure = !_obscure)
+              : null,
+          child: Text(
+            _obscure ? 'Show' : 'Hide',
+            style: TextStyle(
+              fontWeight: FontWeight.w600,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
           ),
         ),
       );
     } else if (isValid) {
-      suffix = const Icon(Icons.check_circle_outline,
-          color: AppColors.success, size: 22);
+      suffix = const Icon(
+        Icons.check_circle_outline,
+        color: AppColors.success,
+        size: 22,
+      );
     }
 
     return TextFormField(
       controller: widget.controller,
       focusNode: widget.focusNode,
+      enabled: widget.enabled,
       obscureText: widget.isPassword && _obscure,
       enableSuggestions: !widget.isPassword,
       autocorrect: false,
@@ -135,12 +150,11 @@ class _AuthTextFieldState extends State<AuthTextField> {
         labelText: widget.label,
         suffixIcon: suffix == null
             ? null
-            : Padding(
-                padding: const EdgeInsets.only(right: 4),
-                child: suffix,
-              ),
-        suffixIconConstraints:
-            const BoxConstraints(minHeight: 40, minWidth: 40),
+            : Padding(padding: const EdgeInsets.only(right: 4), child: suffix),
+        suffixIconConstraints: const BoxConstraints(
+          minHeight: 40,
+          minWidth: 40,
+        ),
       ),
     );
   }
@@ -171,19 +185,24 @@ class PrimaryButton extends StatelessWidget {
           disabledBackgroundColor: AppColors.primaryBlueDisabled,
           foregroundColor: Colors.white,
           disabledForegroundColor: Colors.white,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
         child: isLoading
             ? const SizedBox(
                 width: 20,
                 height: 20,
                 child: CircularProgressIndicator(
-                    strokeWidth: 2.2, color: Colors.white),
+                  strokeWidth: 2.2,
+                  color: Colors.white,
+                ),
               )
-            : Text(label,
+            : Text(
+                label,
                 style: const TextStyle(
-                    fontSize: 15, fontWeight: FontWeight.w600)),
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
       ),
     );
   }
@@ -202,11 +221,14 @@ class OrDivider extends StatelessWidget {
           Expanded(child: Divider(color: color)),
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Text('OR',
-                style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.lightTextSecondary)),
+            child: Text(
+              'OR',
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: AppColors.lightTextSecondary,
+              ),
+            ),
           ),
           Expanded(child: Divider(color: color)),
         ],
@@ -228,9 +250,10 @@ class SocialLoginButton extends StatelessWidget {
       label: const Text(
         'Continue with Facebook',
         style: TextStyle(
-            color: Color(0xFF1877F2),
-            fontWeight: FontWeight.w600,
-            fontSize: 14),
+          color: Color(0xFF1877F2),
+          fontWeight: FontWeight.w600,
+          fontSize: 14,
+        ),
       ),
     );
   }
@@ -255,23 +278,31 @@ class AuthFooter extends StatelessWidget {
       top: false,
       child: Container(
         decoration: BoxDecoration(
-          border:
-              Border(top: BorderSide(color: Theme.of(context).dividerColor)),
+          border: Border(
+            top: BorderSide(color: Theme.of(context).dividerColor),
+          ),
         ),
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(prompt,
-                style: const TextStyle(
-                    fontSize: 14, color: AppColors.lightTextSecondary)),
+            Text(
+              prompt,
+              style: const TextStyle(
+                fontSize: 14,
+                color: AppColors.lightTextSecondary,
+              ),
+            ),
             GestureDetector(
               onTap: onTap,
-              child: Text(action,
-                  style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.primaryBlue)),
+              child: Text(
+                action,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.primaryBlue,
+                ),
+              ),
             ),
           ],
         ),
@@ -320,11 +351,14 @@ class PasswordStrengthBar extends StatelessWidget {
           const SizedBox(width: 6),
           SizedBox(
             width: 48,
-            child: Text(_labels[score],
-                style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: _colors[score])),
+            child: Text(
+              _labels[score],
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: _colors[score],
+              ),
+            ),
           ),
         ],
       ),
@@ -332,12 +366,52 @@ class PasswordStrengthBar extends StatelessWidget {
   }
 }
 
-void showAppSnackBar(BuildContext context, String message,
-    {bool isError = false}) {
+enum SnackType { success, error, info }
+
+/// Floating snackbar with an icon. Replaces any snackbar already showing,
+/// so rapid events never queue up.
+void showAppSnackBar(
+  BuildContext context,
+  String message, {
+  SnackType type = SnackType.info,
+  bool isError = false,
+}) {
+  if (isError) type = SnackType.error;
+  final (icon, color) = switch (type) {
+    SnackType.success => (Icons.check_circle_rounded, const Color(0xFF2E7D32)),
+    SnackType.error => (Icons.error_rounded, AppColors.error),
+    SnackType.info => (Icons.info_rounded, const Color(0xFF262626)),
+  };
+
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(
-      content: Text(message),
-      backgroundColor: isError ? AppColors.error : null,
-    ));
+    ..showSnackBar(
+      SnackBar(
+        backgroundColor: color,
+        persist: false,
+        duration: Duration(seconds: type == SnackType.error ? 4 : 3),
+        margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        content: Row(
+          children: [
+            Icon(icon, color: Colors.white),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                message,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+          ],
+        ),
+        action: SnackBarAction(
+          label: 'OK',
+          textColor: Colors.white,
+          onPressed: () {},
+        ),
+      ),
+    );
 }

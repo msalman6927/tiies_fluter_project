@@ -9,14 +9,10 @@ class Validators {
   static final RegExp _email = RegExp(
     r"^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$",
   );
-  static final RegExp _phone = RegExp(r'^\+?[0-9]{10,15}$');
   static final RegExp _username = RegExp(r'^[a-zA-Z0-9._]+$');
   static final RegExp _fullName = RegExp(r"^[a-zA-ZÀ-ɏ' -]+$");
 
   static bool isEmail(String value) => _email.hasMatch(value.trim());
-
-  static bool isPhone(String value) =>
-      _phone.hasMatch(value.trim().replaceAll(RegExp(r'[\s-]'), ''));
 
   // ---------- Login ----------
 
@@ -38,21 +34,20 @@ class Validators {
 
   // ---------- Sign up ----------
 
-  static String? emailOrPhone(String? value) {
+  static String? email(String? value) {
     final v = value?.trim() ?? '';
-    if (v.isEmpty) return 'Enter a mobile number or email address.';
-    if (RegExp(r'^[+0-9\s-]+$').hasMatch(v)) {
-      return isPhone(v) ? null : 'Enter a valid mobile number (10–15 digits).';
-    }
-    return isEmail(v) ? null : 'Enter a valid email address.';
+    if (v.isEmpty) return 'Enter your email address.';
+    return isEmail(v) ? null : 'Enter a valid email (e.g. user@example.com).';
   }
 
   static String? fullName(String? value) {
     final v = value?.trim() ?? '';
     if (v.isEmpty) return 'Enter your full name.';
-    if (v.length < 2) return 'Name must be at least 2 characters.';
+    if (v.length < 3) return 'Name must be at least 3 characters.';
     if (v.length > 50) return 'Name must be 50 characters or less.';
-    if (!_fullName.hasMatch(v)) return 'Name can only contain letters and spaces.';
+    if (!_fullName.hasMatch(v)) {
+      return 'Name can only contain letters and spaces.';
+    }
     return null;
   }
 
@@ -78,12 +73,6 @@ class Validators {
     final v = value ?? '';
     if (v.isEmpty) return 'Create a password.';
     if (v.length < 8) return 'Password must be at least 8 characters.';
-    if (!RegExp(r'[A-Z]').hasMatch(v)) return 'Add at least one uppercase letter.';
-    if (!RegExp(r'[a-z]').hasMatch(v)) return 'Add at least one lowercase letter.';
-    if (!RegExp(r'[0-9]').hasMatch(v)) return 'Add at least one number.';
-    if (!RegExp(r'[^A-Za-z0-9]').hasMatch(v)) {
-      return 'Add at least one special character (e.g. !@#\$).';
-    }
     return null;
   }
 

@@ -41,13 +41,14 @@ class AppTheme {
     final isDark = brightness == Brightness.dark;
     final field = isDark ? AppColors.darkField : AppColors.lightField;
     final border = isDark ? AppColors.darkBorder : AppColors.lightBorder;
-    final secondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final secondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
 
     OutlineInputBorder outline(Color c, [double w = 1]) => OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: c, width: w),
-        );
+      borderRadius: BorderRadius.circular(8),
+      borderSide: BorderSide(color: c, width: w),
+    );
 
     return ThemeData(
       useMaterial3: true,
@@ -63,8 +64,10 @@ class AppTheme {
         filled: true,
         fillColor: field,
         isDense: true,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 16,
+        ),
         hintStyle: TextStyle(color: secondary, fontSize: 14),
         labelStyle: TextStyle(color: secondary, fontSize: 14),
         floatingLabelStyle: TextStyle(color: secondary, fontSize: 13),
@@ -76,7 +79,9 @@ class AppTheme {
         errorBorder: outline(AppColors.error),
         focusedErrorBorder: outline(AppColors.error, 1.4),
       ),
-      snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
+      snackBarTheme: const SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+      ),
     );
   }
 }
